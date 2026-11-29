@@ -10,7 +10,7 @@ Go through every item for every template you created or changed. Report the ones
 
 ## Structure
 
-- [ ] `lang` and `dir` on `<html>`, `<title>` set to the subject.
+- [ ] `lang` and `dir` on `<html>`, one `<title>` set to the subject.
 - [ ] Preview text set and different from the subject.
 - [ ] Content at most 600px wide, centered, readable on a 320px screen without zooming.
 - [ ] Layout in tables with `role="presentation"`, or a framework that outputs them.
@@ -21,7 +21,7 @@ Go through every item for every template you created or changed. Report the ones
 - [ ] One primary button, with a label that is a verb and an object.
 - [ ] Full URL shown as a fallback link under the button.
 - [ ] Footer says why the email was sent and how to get help.
-- [ ] Marketing email only: unsubscribe link and postal address.
+- [ ] Marketing email only: unsubscribe link, postal address, and `List-Unsubscribe` headers in the sending code.
 - [ ] Plain-text version generated and readable.
 - [ ] Copy in every locale, no hardcoded strings in the markup.
 

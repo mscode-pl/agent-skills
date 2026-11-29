@@ -14,6 +14,8 @@ app/Mail/WelcomeEmail.php extends ReactMailable         picks both views from th
 
 Templates are rendered **once, at build time**, with placeholder props. Anything the template computes is computed at build time and frozen into the Blade view.
 
+The starter in [../assets/react-email/](../assets/react-email/) indexes its copy by `locale`. For this stack, change its templates to take translated strings as props, as described under Locales below. Its `_components/` folder works as is, since subfolders are shared code here too.
+
 ## Variables
 
 | In the template | In the Blade view |
@@ -34,9 +36,9 @@ Helpers and components are imported from `@mscode-pl/laravel-react-email`.
 - **Nothing per-send in JavaScript.** `new Date()`, `getFullYear()`, `Intl` formatting, `toLocaleString()`, string math on amounts: all run at build time and freeze. Pass the value from the Mailable instead (`'$$year$$'`, a formatted `'$$total$$'`), or leave the year out of the footer.
 - **Format in PHP.** Amounts, dates and plural forms are formatted in the Mailable (for example `Number::currency($total, 'PLN', 'pl')`, Carbon `translatedFormat`) and passed as strings. `.toFixed(2)` only shapes the placeholder.
 - **Conditions in Blade.** Optional parts (logo, discount row, note) go in `BladeIf`, not in a JavaScript `&&`. JavaScript conditions see the placeholder, which is always truthy, so the part is always rendered or never.
-- **Loops in Blade.** Use `BladeForEach`, not `.map()` over a prop. `.map()` runs once over placeholder data.
+- **Loops in Blade.** `.map()` on a placeholder prop or a `blade.array()` prop compiles to `@foreach` with a fixed `$item`. For named or nested loops use `BladeForEach` with `as`, and `BladeForElse` for an empty state. `.filter()`, `.sort()` and `.slice()` cannot run per send: do them in the Mailable.
 - **URLs from Laravel.** Build links with `route()` or `url()` in the Mailable and pass them whole. Do not concatenate query strings in the template: values are not URL-encoded there.
-- **Locales.** One template per email, with the copy object keyed by locale. Pass `locale` from the Mailable and branch with `BladeIf condition="locale === 'pl'"`, or build one view per locale if the copy differs a lot. Check which pattern the project already uses.
+- **Locales.** At build time `locale` is the placeholder `'$$locale$$'`, so `copy[locale]` is `undefined` and the build crashes. Do not index copy by a placeholder. Either pass each translated string as a prop (`'$$heading$$'`, filled with `__()` in the Mailable), or render every locale's copy inside `<BladeIf condition="locale === 'pl'">` branches. The first keeps translations in Laravel's `lang/` files, which is usually what a Laravel project wants. Check which pattern the project already uses.
 - **Shared components** go in a subfolder (`resources/react-email/components/Layout.tsx`). A change there rebuilds every template.
 
 ## Commands

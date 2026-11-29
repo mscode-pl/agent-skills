@@ -53,6 +53,8 @@ Write each stack as: brand font, then platform fonts, then a generic family.
 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif
 ```
 
+Leave out `system-ui` and `ui-monospace`: several clients do not know them and email-lint reports them. `-apple-system` and `BlinkMacSystemFont` cover Apple devices.
+
 Gmail and Outlook do not load web fonts, so the email must look right in the fallback. Pick brand fonts that are close to the fallback in width. Outlook for Windows falls back to Times New Roman when the first font in the stack is missing, see [rendering.md](rendering.md).
 
 ## Default theme
@@ -82,7 +84,7 @@ export const radius = { card: 12, button: 8, tile: 8 } as const;
 export const font = {
   sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   heading: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-  mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace",
+  mono: "SFMono-Regular, Menlo, Consolas, 'Courier New', monospace",
 } as const;
 ```
 

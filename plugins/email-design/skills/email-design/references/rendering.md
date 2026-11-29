@@ -69,6 +69,8 @@ The client facts below come from the caniemail.com data that email-lint ships. W
 
 ## Size
 
+- Gmail drops a `<style>` block larger than 16 KB. Keep media queries and dark mode styles small. Large Tailwind builds can cross the limit.
+
 - Gmail clips HTML over 102 KB and hides the rest, including the footer and the unsubscribe link, behind "View entire message". Check the size of the rendered file.
 - Inlined styles repeat on every element. A long receipt with many line items is the usual way to hit the limit: keep row markup small.
 

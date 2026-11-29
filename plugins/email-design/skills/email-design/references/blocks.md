@@ -27,7 +27,7 @@ Logo image, optionally the product name next to it, linked to the website.
 
 A short uppercase label above the heading that names the kind of email: "Invoice", "Security", "Invitation".
 
-`font-size:11px; line-height:16px; letter-spacing:1px; text-transform:uppercase; color:{muted}; margin:0 0 8px;`
+`font-size:12px; line-height:16px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:{muted}; margin:0 0 8px;`
 
 Use `px` for `letter-spacing`. Outlook for Windows renders `em` values smaller than they should be.
 
@@ -52,14 +52,14 @@ The one primary action. Use the stack's button component (React Email `Button`, 
 ```html
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;">
   <tr>
-    <td bgcolor="{primary}" style="border-radius:{radius.button}px;">
-      <a href="https://example.com/verify?token=..." style="display:inline-block;padding:12px 24px;font-size:15px;line-height:20px;font-weight:600;color:{onPrimary};text-decoration:none;border-radius:{radius.button}px;">Verify email</a>
+    <td bgcolor="{primary}" style="padding:12px 24px;border-radius:{radius.button}px;">
+      <a href="https://example.com/verify?token=..." style="display:inline-block;font-size:15px;line-height:20px;font-weight:600;color:{onPrimary};text-decoration:none;">Verify email</a>
     </td>
   </tr>
 </table>
 ```
 
-- The `bgcolor` on the cell keeps the button colored in Outlook for Windows, where padding on `<a>` is ignored and corners are square. For rounded corners there, use VML (`v:roundrect`, generator at buttons.cm).
+- Padding and `bgcolor` on the cell keep the button sized and colored in Outlook for Windows, which ignores padding on `<a>`. Only the label is clickable. For a fully clickable button with rounded corners in Outlook, use VML (`v:roundrect`, generator at buttons.cm) or the stack's button component, which handles this.
 - Label is a verb and an object: "Verify email", "Pay invoice", "View order". Not "Click here".
 - A note under the button (13px, `{muted}`) carries the expiry or the condition: "The link expires in 60 minutes."
 
@@ -147,6 +147,8 @@ Below the content area, 12px `{muted}`:
 1. Brand name and a short descriptor.
 2. Links: website, help or panel, support email.
 3. Why the recipient gets this email: "You are receiving this email because you have an account at Brand."
-4. For marketing email: an unsubscribe link and the sender's postal address. CAN-SPAM in the US requires both, and EU rules require an easy way to opt out.
+4. For marketing email: an unsubscribe link and the sender's postal address. CAN-SPAM in the US requires both, and EU rules require consent before sending and an easy way to opt out.
+
+Gmail and Yahoo also require bulk senders to support one-click unsubscribe with the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers. Headers are set where the email is sent (mailer or provider), not in the template, so tell the user if the project sends marketing email without them.
 
 Do not put the year in the footer unless the stack renders it at send time. See [laravel-react-email.md](laravel-react-email.md).

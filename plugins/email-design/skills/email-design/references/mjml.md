@@ -59,8 +59,9 @@ Put tokens in `mj-attributes` so templates stay short:
 ## Build and lint
 
 ```bash
+mkdir -p .email-lint-out
 npx mjml "emails/*.mjml" -o .email-lint-out/
 npx -y @mscode-pl/email-lint .email-lint-out --format json
 ```
 
-Use `--config.validationLevel=strict` in CI so invalid MJML fails the build. Delete `.email-lint-out` after the review.
+With several input files, `-o` must be an existing folder, hence the `mkdir`. Use `--config.validationLevel=strict` in CI so invalid MJML fails the build. Delete `.email-lint-out` after the review.

@@ -16,7 +16,7 @@ Which client does what depends on the platform and changes over time, so test on
 ## Rules
 
 - **Design light first.** It is the case every client handles.
-- **No pure white or pure black.** `#ffffff` on `#000000` inverts into harsh contrast. Use near-white backgrounds and near-black text from [tokens.md](tokens.md).
+- **Avoid pure white on pure black.** A white card is fine, but `#ffffff` text on `#000000` inverts into harsh contrast. Use near-black text and dark grays from [tokens.md](tokens.md).
 - **Logos**: a transparent PNG with dark artwork disappears on a dark background. Use a logo with its own background shape, or add a thin light outline or glow around dark artwork so it survives inversion.
 - **Text in images** cannot be inverted with the rest. Avoid it, or put such images on their own solid background.
 - **Do not rely on color alone.** Status pills keep their word ("Paid"), not only the dot color.

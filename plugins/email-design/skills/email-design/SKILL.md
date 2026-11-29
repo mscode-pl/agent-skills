@@ -50,6 +50,7 @@ Existing emails in the project, or examples the user shows you, are inspiration.
 - Write the copy with [references/copy.md](references/copy.md): subject, preview text, one primary action, fallback link, footer reason.
 - Apply the rendering rules in [references/rendering.md](references/rendering.md) and the dark mode rules in [references/dark-mode.md](references/dark-mode.md).
 - Give every template sample data (React Email `PreviewProps`, MJML sample values) so it can be previewed without a backend.
+- For React Email, [assets/react-email/](assets/react-email/) is a working starter: theme, a layout with the three frames, all blocks, five templates in Polish and English, and a render helper. Copy it, then replace the brand, tokens and copy as its README says. For laravel-react-email, adapt it as [references/laravel-react-email.md](references/laravel-react-email.md) describes.
 
 ### 6. Verify with email-lint
 
@@ -63,10 +64,12 @@ Sort the findings like the email-lint skill does:
 - **Must fix**: layout collapses, content disappears or becomes unreadable in a client the audience uses. Fix it in the source template, rebuild and lint again until none are left.
 - **Acceptable degradation**: rounded corners, shadows, gradients over a solid fallback, custom dark mode. Keep them only when the email still reads well without them.
 
-The patterns in this skill cause some findings on purpose. They are acceptable degradation, do not remove them:
+Judge each finding by where it sits, not by its slug alone. The patterns in this skill cause these findings on purpose. Keep them:
 
+- **Warnings** (partial support) for `css-margin`, `css-padding`, `css-width`, `css-max-width`, `css-height`, `css-border`, `css-font-*`, `css-line-height`, `css-letter-spacing`, `css-text-transform`, `css-display`, `css-important`, `html-width`, `html-height`: expected when they sit on table cells, on tables, or next to the matching HTML attribute. They are must fix only on a `<div>` or `<p>` that carries the layout, or a `max-width` without a fixed-width table around it.
 - `html-meta-color-scheme`, `css-at-media-prefers-color-scheme`, `css-selector-attribute`: the dark mode enhancement from [references/dark-mode.md](references/dark-mode.md).
-- `css-max-height`, `css-overflow`, `css-display-none` on the hidden preview text: Outlook hides it with `mso-hide:all`.
+- `css-opacity`, `css-max-height`, `css-max-width`, `css-overflow`, `css-display-none` on the hidden preview text.
+- `css-text-decoration-line` and `html-target`: React Email's `Link` and `Button` defaults. `text-decoration` is set as well, and a link that opens in the same tab is fine.
 - `css-border-radius`: square corners in Outlook for Windows.
 - `css-word-break` on the fallback URL, `css-white-space` on pills: text wraps differently, nothing is lost.
 

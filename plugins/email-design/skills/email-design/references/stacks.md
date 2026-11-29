@@ -34,7 +34,7 @@ When a stack is weak, report the concrete problems (with file and line), then pr
 | --- | --- | --- |
 | Node, TypeScript, Next.js, Remix, Astro, NestJS | React Email (`react-email` package) | Typed props, components, preview server, `render()` for HTML and plain text. |
 | Laravel with Node in the build | laravel-react-email | React Email components, Blade fills the data at send time, a Mailable per template. |
-| Laravel without Node | MJML compiled at build time, or Blade with hand-written tables | No Node dependency on the server. |
+| Laravel without Node on the server | MJML compiled on a developer machine or in CI, with the HTML committed as Blade views. Or Blade with hand-written tables | MJML needs Node to compile, not to send. With no Node anywhere, hand-written Blade is the option. |
 | Python, Go, Ruby, Java, .NET | MJML compiled to HTML at build time, filled by the language's template engine | MJML output is reliable, the backend only does variable substitution. |
 | Team that already writes Tailwind and wants raw HTML | Maizzle | Tailwind classes, inlined at build, full control of the markup. |
 
