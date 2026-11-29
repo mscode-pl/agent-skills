@@ -40,7 +40,7 @@ export function Layout(props: {
   locale: Locale;
   subject: string;
   preview: string;
-  reason?: string;
+  reason?: ReactNode;
   frame?: Frame;
   children: ReactNode;
 }) {
@@ -110,6 +110,7 @@ function Mark({ inverse }: { inverse?: boolean }) {
   return (
     <Row style={{ width: "auto" }} align="left">
       <Column
+        data-skip-in-text
         className={inverse ? undefined : "ed-mark"}
         width="28"
         height="28"
@@ -171,7 +172,7 @@ function Band() {
   );
 }
 
-function Footer({ reason, help, rule }: { reason: string; help: string; rule: boolean }) {
+function Footer({ reason, help, rule }: { reason: ReactNode; help: string; rule: boolean }) {
   const link = { color: color.muted, textDecoration: "underline" };
   const host = brand.url.replace(/^https?:\/\//, "");
   return (

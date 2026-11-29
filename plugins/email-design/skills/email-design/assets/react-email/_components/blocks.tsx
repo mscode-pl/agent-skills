@@ -338,6 +338,7 @@ export function Message({ author, meta, lines }: { author: string; meta: string;
         <Column style={{ width: 52, padding: "14px 0 0 16px", verticalAlign: "top" }}>
           <Row style={{ width: 36 }} align="left">
             <Column
+              data-skip-in-text
               className="ed-mark"
               align="center"
               width="36"
@@ -418,5 +419,34 @@ export function Steps({ steps }: { steps: Step[] }) {
         </Row>
       ))}
     </Tile>
+  );
+}
+
+export type Item = { title: string; href: string; meta: string; summary?: string };
+
+export function Items({ items }: { items: Item[] }) {
+  return (
+    <Section style={{ margin: "0 0 20px" }}>
+      {items.map((item, i) => (
+        <Row key={item.href}>
+          <Column
+            className="ed-line"
+            style={{ padding: "12px 0", borderTop: i > 0 ? `1px solid ${color.line}` : undefined, verticalAlign: "top" }}
+          >
+            <Link className="ed-text" href={item.href} style={{ color: color.text, fontSize: 14, lineHeight: "20px", fontWeight: 600, textDecoration: "none" }}>
+              {item.title}
+            </Link>
+            <Text className="ed-muted" style={{ margin: "2px 0 0", fontSize: 12, lineHeight: "18px", color: color.muted }}>
+              {item.meta}
+            </Text>
+            {item.summary ? (
+              <Text className="ed-body" style={{ margin: "4px 0 0", fontSize: 13, lineHeight: "20px", color: color.body }}>
+                {item.summary}
+              </Text>
+            ) : null}
+          </Column>
+        </Row>
+      ))}
+    </Section>
   );
 }

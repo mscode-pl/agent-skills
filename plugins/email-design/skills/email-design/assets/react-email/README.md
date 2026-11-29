@@ -7,16 +7,18 @@ _components/
   theme.ts        brand, frame, colors, dark colors, radius, fonts
   Layout.tsx      Html, Head, preview text, header, the three frames, footer, dark mode styles
   blocks.tsx      Eyebrow, Title, Paragraph, Strong, Button, Fallback, Tile, Facts, AmountTile,
-                  LineItems, Pill, Notice, Code, Message, Steps
+                  LineItems, Pill, Notice, Code, Message, Steps, Items
   render.ts       renderEmail(): HTML with the Outlook head markup, and plain text
+  export.tsx      renders every template with its PreviewProps, for linting
 verify-email.tsx  Action pattern
 sign-in-code.tsx  Code pattern
 order-placed.tsx  Receipt pattern
 comment-reply.tsx Message pattern
 welcome.tsx       Steps pattern
+weekly-digest.tsx Digest pattern
 ```
 
-Requires the `react-email` package (6.x). Projects on `@react-email/components` change the imports in `_components/` and keep the rest.
+Requires the `react-email` package, version 6. It relies on three things older releases may not have: `Section` and `Container` moving padding onto the inner cell, `Section`'s `tdClassName`, and `Preview`'s `useTitleTag`. On `@react-email/components`, check those in the installed version first. Where they are missing, move padding onto `Column` cells, drop `tdClassName`, and remove `useTitleTag` (the title then comes from the preview text). For laravel-react-email, also read [../../references/laravel-react-email.md](../../references/laravel-react-email.md).
 
 ## Adapt it
 
@@ -27,9 +29,11 @@ Requires the `react-email` package (6.x). Projects on `@react-email/components` 
 5. Export and lint:
 
 ```bash
-npx email export --dir emails --outDir .email-lint-out --pretty
+npx tsx emails/_components/export.tsx emails .email-lint-out
 npx -y @mscode-pl/email-lint .email-lint-out --format json
 ```
+
+Do not lint the output of `email export`: it renders templates without their `PreviewProps`, so they crash, and it skips `renderEmail()`.
 
 ## Decisions worth keeping
 
