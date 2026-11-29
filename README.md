@@ -21,6 +21,7 @@
 | --- | --- |
 | [email-design](plugins/email-design) | Designs, builds and reworks HTML emails in React Email, laravel-react-email, MJML or plain HTML, then checks them with email-lint. Ships a React Email starter, see the [gallery](gallery). |
 | [polish-copy](plugins/polish-copy) | Writes and reviews Polish UI, email and i18n copy: vocative greetings, gender-neutral wording, plurals, typography, formats and the 2026 spelling rules. |
+| [readme-design](plugins/readme-design) | Writes and reworks project READMEs: a light and dark SVG banner with eight card types, badges, a structure per project type, and checked commands and links. |
 | [email-lint](https://github.com/mscode-pl/email-lint) | Reviews email templates for Outlook, Gmail, Apple Mail and Yahoo support and proposes fixes in the source. Lives next to the linter. |
 | [feed-lint](https://github.com/mscode-pl/feed-lint) | Checks Google Merchant and Ceneo product feeds, fixes the export code and builds new exports. Lives next to the linter. |
 
@@ -36,6 +37,7 @@ With the [skills CLI](https://github.com/vercel-labs/skills), for any supported 
 ```bash
 npx skills add mscode-pl/agent-skills --skill email-design
 npx skills add mscode-pl/agent-skills --skill polish-copy
+npx skills add mscode-pl/agent-skills --skill readme-design
 npx skills add mscode-pl/email-lint
 npx skills add mscode-pl/feed-lint
 ```
@@ -46,6 +48,7 @@ As Claude Code plugins, one per skill:
 /plugin marketplace add mscode-pl/agent-skills
 /plugin install email-design@mscode-skills
 /plugin install polish-copy@mscode-skills
+/plugin install readme-design@mscode-skills
 /plugin install email-lint@mscode-skills
 /plugin install feed-lint@mscode-skills
 ```

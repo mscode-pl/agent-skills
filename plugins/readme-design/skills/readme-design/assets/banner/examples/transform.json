@@ -1,0 +1,55 @@
+{
+  "logo": {
+    "svg": "mscode-logo.svg"
+  },
+  "title": "Email",
+  "titleAccent": "Lint",
+  "tagline": "Find what Outlook will break before you hit send.",
+  "chips": [
+    "Node 22+",
+    "Any HTML"
+  ],
+  "card": {
+    "type": "transform",
+    "label": "email-lint",
+    "from": {
+      "file": "welcome.html",
+      "lines": [
+        [
+          [
+            "key",
+            "<div"
+          ],
+          " style=",
+          [
+            "string",
+            "\"display:flex\""
+          ],
+          [
+            "key",
+            ">"
+          ]
+        ]
+      ]
+    },
+    "to": {
+      "file": "terminal",
+      "lines": [
+        [
+          "line 18  ",
+          [
+            "error",
+            "error"
+          ],
+          "  display:flex"
+        ],
+        [
+          [
+            "muted",
+            "unsupported: Outlook (Windows)"
+          ]
+        ]
+      ]
+    }
+  }
+}

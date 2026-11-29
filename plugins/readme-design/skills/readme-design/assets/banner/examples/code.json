@@ -1,0 +1,19 @@
+{
+  "logo": { "svg": "mscode-logo.svg" },
+  "title": "Vocative",
+  "tagline": "Address people by name, in their language.",
+  "chips": ["JS + PHP", "Polish", "Tolgee"],
+  "card": {
+    "type": "code",
+    "file": "greeting.ts",
+    "lines": [
+      { "left": [["key", "vocative"], "(", ["string", "'Mateusz'"], ")"], "right": "// Mateuszu" },
+      { "left": [["key", "vocative"], "(", ["string", "'Kasia'"], ")"], "right": "// Kasiu" },
+      { "left": [["key", "gender"], "(", ["string", "'Kuba'"], ")"], "right": "// 'm'" },
+      { "left": [["key", "salutation"], "(", ["string", "'Anna'"], ", { formal })"], "right": "// Pani Anno" },
+      "---",
+      [["string", "\"hello\""], ": ", ["string", "\"Cześć {name, vocative}!\""]],
+      { "left": [["key", "t"], "(", ["string", "'hello'"], ", { name: ", ["string", "'Paweł'"], " })"], "right": "// Cześć Pawle!" }
+    ]
+  }
+}

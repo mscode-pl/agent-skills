@@ -1,0 +1,18 @@
+{
+  "logo": { "svg": "mscode-logo.svg" },
+  "title": "feed-lint",
+  "tagline": "Catch product feed errors before Google does.",
+  "chips": ["Google Merchant", "Ceneo", "CLI + MCP"],
+  "card": {
+    "type": "terminal",
+    "lines": [
+      ["$ ", ["key", "feed-lint"], " ", ["string", "google.xml"]],
+      [["error", "error    "], " 336  ", ["muted", "duplicate g:id"]],
+      [["error", "error    "], "  12  ", ["muted", "GTIN check digit"]],
+      [["warning", "warning  "], "  82  ", ["muted", "color is a number"]],
+      "---",
+      [["muted", "Google Merchant, 5,333 products"]],
+      [["error", "348 errors"], ", ", ["warning", "82 warnings"], " in 1 feed."]
+    ]
+  }
+}

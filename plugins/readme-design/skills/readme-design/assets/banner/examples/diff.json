@@ -1,0 +1,43 @@
+{
+  "logo": {
+    "svg": "mscode-logo.svg"
+  },
+  "title": "Polish",
+  "titleAccent": "Copy",
+  "tagline": "UI text that reads like it was written in Polish.",
+  "chips": [
+    "Wołacz",
+    "Liczba mnoga",
+    "Typografia"
+  ],
+  "card": {
+    "type": "diff",
+    "file": "pl.json",
+    "before": [
+      [
+        "string",
+        "\"Cześć Anna, masz 5 produkty\""
+      ]
+    ],
+    "after": [
+      [
+        "string",
+        "\"Cześć, Anno, masz 5 produktów\""
+      ]
+    ],
+    "notes": [
+      {
+        "left": "Anno",
+        "right": "wołacz"
+      },
+      {
+        "left": "5 produktów",
+        "right": "liczba mnoga"
+      },
+      {
+        "left": "Cześć, Anno",
+        "right": "przecinek przed imieniem"
+      }
+    ]
+  }
+}

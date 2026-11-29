@@ -1,0 +1,13 @@
+{
+  "name": "readme-design",
+  "version": "0.1.0",
+  "description": "Write or rework a project README: light and dark SVG banner, badges, structure by project type, checked commands and links.",
+  "author": {
+    "name": "MSCode",
+    "url": "https://mscode.pl"
+  },
+  "homepage": "https://github.com/mscode-pl/agent-skills/tree/master/plugins/readme-design",
+  "repository": "https://github.com/mscode-pl/agent-skills",
+  "license": "MIT",
+  "keywords": ["readme", "github", "banner", "badges", "documentation", "open-source"]
+}

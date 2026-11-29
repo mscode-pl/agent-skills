@@ -15,6 +15,11 @@ const icons = {
     <path d="M128 176 L256 272 L384 176" fill="none" stroke="#fafafa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="384" cy="356" r="56" fill="#22c55e" stroke="#18181b" stroke-width="16"/>
     <path d="M360 356 L378 374 L410 340" fill="none" stroke="#18181b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`),
+  "readme-design": frame(`
+    <rect x="104" y="120" width="304" height="100" rx="20" fill="#3b82f6"/>
+    <rect x="104" y="260" width="200" height="28" rx="14" fill="#fafafa"/>
+    <rect x="104" y="316" width="304" height="20" rx="10" fill="#fafafa" fill-opacity="0.55"/>
+    <rect x="104" y="360" width="250" height="20" rx="10" fill="#fafafa" fill-opacity="0.55"/>`),
   "polish-copy": frame(`
     <text x="256" y="320" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="250" font-weight="700" fill="#fafafa">Ąę</text>`),
 };

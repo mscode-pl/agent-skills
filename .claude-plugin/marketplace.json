@@ -37,6 +37,19 @@
       ]
     },
     {
+      "name": "readme-design",
+      "source": "./plugins/readme-design",
+      "description": "Write or rework a project README: light and dark SVG banner, badges, structure by project type, checked commands and links.",
+      "category": "productivity",
+      "tags": [
+        "readme",
+        "github",
+        "banner",
+        "badges",
+        "documentation"
+      ]
+    },
+    {
       "name": "email-lint",
       "source": {
         "source": "github",

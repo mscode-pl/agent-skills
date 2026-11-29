@@ -1,0 +1,15 @@
+{
+  "logo": { "svg": "mscode-logo.svg" },
+  "title": "README",
+  "titleAccent": "Badges",
+  "tagline": "Badges and tech icons that match, in light and dark.",
+  "chips": ["npm + GitHub", "109 icons", "No sign-up"],
+  "card": {
+    "type": "preview",
+    "badges": [
+      ["/npm/v/@mscode-pl/email-lint", "/badge/downloads/12k%2Fmonth", "/badge/tests/passing/green"],
+      ["/badge/node/22+/339933", "/badge/license/MIT", "/badge/built_with/Hono/E36002?icon=hono"]
+    ],
+    "icons": "react,ts,laravel,hono,docker,cloudflare,stripe"
+  }
+}

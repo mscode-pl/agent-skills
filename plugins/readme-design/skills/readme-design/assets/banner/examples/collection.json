@@ -1,0 +1,18 @@
+{
+  "logo": { "svg": "mscode-logo.svg" },
+  "title": "Open",
+  "titleAccent": "Source",
+  "tagline": "Small tools for emails, feeds and Polish copy.",
+  "chips": ["npm", "Packagist", "MIT"],
+  "card": {
+    "type": "collection",
+    "items": [
+      { "name": "email-lint", "text": "Outlook-proof emails" },
+      { "name": "feed-lint", "text": "Merchant and Ceneo feeds", "highlight": true },
+      { "name": "vocative", "text": "Cześć, Mateuszu" },
+      { "name": "badges", "text": "README badges, light + dark" },
+      { "name": "laravel-react-email", "text": "React emails, Blade output" },
+      { "name": "agent-skills", "text": "Skills for AI agents" }
+    ]
+  }
+}

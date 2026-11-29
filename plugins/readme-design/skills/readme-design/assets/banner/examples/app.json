@@ -1,0 +1,21 @@
+{
+  "logo": { "text": "Lumen" },
+  "accent": "#1b5a46",
+  "accentDark": "#5fc69c",
+  "title": "Lumen",
+  "titleAccent": "Admin",
+  "tagline": "Orders, stock and returns in one panel.",
+  "chips": ["Laravel 12", "Inertia", "PL + EN"],
+  "card": {
+    "type": "app",
+    "url": "admin.lumen.example",
+    "nav": ["Zamówienia", "Produkty", "Magazyn", "Zwroty"],
+    "stats": [{ "label": "Dziś", "value": "48" }, { "label": "Przychód", "value": "12,4k" }, { "label": "Zwroty", "value": "3" }],
+    "rows": [
+      { "left": "#1042 Anna N.", "right": "opłacone", "tone": "ok" },
+      { "left": "#1041 Piotr K.", "right": "pakowane", "tone": "warning" },
+      { "left": "#1040 Ola W.", "right": "wysłane" },
+      { "left": "#1039 Jan M.", "right": "wysłane" }
+    ]
+  }
+}

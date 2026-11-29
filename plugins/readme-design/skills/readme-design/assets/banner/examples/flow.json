@@ -1,0 +1,16 @@
+{
+  "logo": { "svg": "mscode-logo.svg" },
+  "title": "README",
+  "titleAccent": "Badges",
+  "tagline": "One URL in, a badge that matches your theme out.",
+  "chips": ["Workers", "npm + GitHub", "SVG"],
+  "card": {
+    "type": "flow",
+    "labels": ["fetch the registry", "draw paths"],
+    "steps": [
+      { "line": [["key", "GET"], " ", ["string", "/npm/v/@mscode-pl/vocative"]] },
+      { "line": ["version ", ["string", "\"1.4.0\""]], "note": "cached 5 min" },
+      { "line": [["ok", "npm v1.4.0"]], "note": "badge.svg" }
+    ]
+  }
+}
