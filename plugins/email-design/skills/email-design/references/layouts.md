@@ -16,6 +16,8 @@ For a new design or a redesign, offer two or three frames, not all of them. Pick
 | Agency, consulting, personal brand, B2B with Outlook users | Letter, Card |
 | Brand with a strong color | Band, Card |
 
+An option can also carry a style from [styles.md](styles.md), which changes type, borders and where the brand color goes. Its own table says which style fits which context.
+
 Build each option with the project's tokens and the same sample email (the most important one, usually the order confirmation or the invite), so the user compares frames, not content. The starter's `Layout` takes a `frame` prop for exactly this.
 
 Show the options as screenshots when you can: a browser tool, or Playwright (`page.setContent(html)`, then `page.screenshot({ fullPage: true })` at 680px and 375px wide). Otherwise save each option as an HTML file, give the paths, and add the wireframes below with one line each on the feel and the trade-off. Then build all templates in the chosen frame.

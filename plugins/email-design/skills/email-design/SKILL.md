@@ -35,11 +35,11 @@ Find out, from the request or by asking:
 
 ### 4. Design
 
-Read [references/layouts.md](references/layouts.md).
+Read [references/layouts.md](references/layouts.md) and [references/styles.md](references/styles.md).
 
-- Choose a **frame** (the shell every email shares) and a **pattern** per email (what this one email is about).
-- For a new design or a redesign, offer two or three frame options before you build. Render each with the project's tokens and show them (a screenshot or a preview link if you can, otherwise the ASCII wireframes from layouts.md). Let the user pick.
-- For one more email in an existing design, keep the existing frame and only choose the pattern.
+- Choose a **frame** (the shell every email shares), optionally a **style** (the visual treatment: Ledger, Editorial, Color block, Outline) and a **pattern** per email (what this one email is about).
+- For a new design or a redesign, offer two or three frame and style combinations before you build. Render each with the project's tokens and show them (a screenshot or a preview link if you can, otherwise the ASCII wireframes from layouts.md). Let the user pick.
+- For one more email in an existing design, keep the existing frame and style and only choose the pattern.
 
 Existing emails in the project, or examples the user shows you, are inspiration. Take their tokens and good ideas. Do not copy another brand's emails 1:1.
 
@@ -77,7 +77,7 @@ Judge each finding by where it sits, not by its slug alone. The patterns in this
 - `html-meta-color-scheme`, `css-at-media-prefers-color-scheme`, `css-selector-attribute`: the dark mode enhancement from [references/dark-mode.md](references/dark-mode.md).
 - `css-opacity`, `css-max-height`, `css-max-width`, `css-overflow`, `css-display-none` on the hidden preview text.
 - `css-text-decoration-line` and `html-target`: React Email's `Link` and `Button` defaults. `text-decoration` is set as well, and a link that opens in the same tab is fine.
-- `css-border-radius`: square corners in Outlook for Windows.
+- `css-border-radius`: square corners in Outlook for Windows. `css-box-shadow`: the Outline style's offset shadows, decoration only.
 - `css-word-break` on the fallback URL, `css-white-space` on pills and amounts: text wraps differently, nothing is lost.
 - `css-at-font-face` and `css-selector-universal` from React Email's `Font`: the web font is a bonus for clients that load it.
 - `css-outline` from React Email's `Img`, `css-rgba` inside shadows, `css-selector-descendant` in the dark mode styles, `css-text-align` and `html-align` on cells.
@@ -91,7 +91,7 @@ Exit code 1 from the CLI means errors were found. Delete any output folder you c
 Go through [references/checklist.md](references/checklist.md). Then report:
 
 - the templates created or changed, with paths
-- the chosen frame and why, in one line
+- the chosen frame and style and why, in one line
 - what email-lint found and how each finding was fixed or why it was kept
 - what only a real client can confirm (VML in Outlook for Windows, dark mode inversion in Gmail apps), with a suggestion to send a test or use Litmus or Email on Acid
 
