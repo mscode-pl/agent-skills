@@ -37,5 +37,5 @@ jobs:
       - name: skills CLI finds every skill
         run: |
           expected=$(ls -d plugins/*/skills/*/ | wc -l)
-          npx -y skills@1 add . --list | tee skills.txt
+          npx -y skills@1 add . --list | sed "s/[[0-9;]*m//g" | tee skills.txt
           grep -q "Found $expected skill" skills.txt
