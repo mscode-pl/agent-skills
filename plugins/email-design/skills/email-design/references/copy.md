@@ -32,7 +32,7 @@ Most emails are read for three seconds in a list of other emails. The sender nam
 
 ## Fallback and plain text
 
-- Show the full URL under the button for clients that block buttons or for copying.
+- In emails where the button is the only way in (verify, reset, invite, magic link), show the full URL under it for copying and for clients that break the button.
 - Send a plain-text part with every email: React Email `render(element, { plainText: true })`, laravel-react-email builds it automatically, MJML and plain HTML need a text template or a converter. Each link goes on its own line.
 
 ## Footer
@@ -47,6 +47,7 @@ Most emails are read for three seconds in a list of other emails. The sender nam
 - Format dates, amounts and numbers on the server with the locale (`Intl.DateTimeFormat`, `Intl.NumberFormat`, Laravel `Number::currency`) and pass the formatted string into the template.
 - Set `lang` on `<html>` from the locale.
 - Polish and other languages with long words need room: do not size buttons or pills to the English label.
+- For Polish copy, also apply the polish-copy skill from the same collection when it is installed (`npx skills add mscode-pl/agent-skills --skill polish-copy`): greetings in the vocative, gender-neutral wording, plurals and formats.
 
 ## Deliverability
 

@@ -43,6 +43,13 @@ Read [references/layouts.md](references/layouts.md).
 
 Existing emails in the project, or examples the user shows you, are inspiration. Take their tokens and good ideas. Do not copy another brand's emails 1:1.
 
+### When the project and this skill disagree
+
+- **Adding emails to an existing design**: the project's conventions win (how it formats values, whether receipts carry a fallback link, its brand colors), so the new email matches the others. List where they differ from this skill as recommendations in the report.
+- **Shared code** (layout, blocks, theme, brand colors): do not change it while adding one email. Report problems you find there (contrast, Outlook breakage) with the fix and the templates it affects, and change it only after a yes.
+- **A redesign or a new design**: follow this skill.
+- **Nobody answers** (a choice of frame or stack, a yes for a migration): take the first option the reference tables give for the context, say that you assumed it, and do not start a migration.
+
 ### 5. Build
 
 - One shared layout component (frame, header, footer) and small blocks, then thin templates that only arrange blocks. Specs for every block are in [references/blocks.md](references/blocks.md).
@@ -50,11 +57,11 @@ Existing emails in the project, or examples the user shows you, are inspiration.
 - Write the copy with [references/copy.md](references/copy.md): subject, preview text, one primary action, fallback link, footer reason.
 - Apply the rendering rules in [references/rendering.md](references/rendering.md) and the dark mode rules in [references/dark-mode.md](references/dark-mode.md).
 - Give every template sample data (React Email `PreviewProps`, MJML sample values) so it can be previewed without a backend.
-- For React Email, [assets/react-email/](assets/react-email/) is a working starter: theme, a layout with the three frames, all blocks, five templates in Polish and English, and a render helper. Copy it, then replace the brand, tokens and copy as its README says. For laravel-react-email, adapt it as [references/laravel-react-email.md](references/laravel-react-email.md) describes.
+- For React Email, [assets/react-email/](assets/react-email/) is a working starter: theme, a layout with the three frames, all blocks, six templates in Polish and English, and a render helper. Copy it, then replace the brand, tokens and copy as its README says. For laravel-react-email, adapt it as [references/laravel-react-email.md](references/laravel-react-email.md) describes.
 
 ### 6. Verify with email-lint
 
-Render the HTML (each stack file says how), then lint it:
+Render the HTML (each stack file says how; for React Email use the starter's export script, since `email export` renders templates without their sample props), then lint it:
 
 - If the email-lint MCP server is connected, call `lint_email` with `path` or `html`, and `explain_feature` for any slug you do not know.
 - Otherwise run `npx -y @mscode-pl/email-lint <files or folder> --format json`. Pass `--clients` when the audience is known, for example `--clients outlook,gmail,apple-mail`.
@@ -66,12 +73,16 @@ Sort the findings like the email-lint skill does:
 
 Judge each finding by where it sits, not by its slug alone. The patterns in this skill cause these findings on purpose. Keep them:
 
-- **Warnings** (partial support) for `css-margin`, `css-padding`, `css-width`, `css-max-width`, `css-height`, `css-border`, `css-font-*`, `css-line-height`, `css-letter-spacing`, `css-text-transform`, `css-display`, `css-important`, `html-width`, `html-height`: expected when they sit on table cells, on tables, or next to the matching HTML attribute. They are must fix only on a `<div>` or `<p>` that carries the layout, or a `max-width` without a fixed-width table around it.
+- **Warnings** (partial support) for `css-margin`, `css-padding`, `css-width`, `css-max-width`, `css-height`, `css-border`, `css-font-*`, `css-line-height`, `css-letter-spacing`, `css-text-transform`, `css-display`, `css-important`, `html-width`, `html-height`: expected where the skill puts them. Padding belongs on table cells (Outlook ignores it on `<table>`, `<div>` and `<p>`). Width and `max-width` belong on tables, with a fixed `width` attribute next to `max-width`. Height belongs in the `height` attribute. The same properties on a `<div>` or `<p>` that carries the layout are must fix.
 - `html-meta-color-scheme`, `css-at-media-prefers-color-scheme`, `css-selector-attribute`: the dark mode enhancement from [references/dark-mode.md](references/dark-mode.md).
 - `css-opacity`, `css-max-height`, `css-max-width`, `css-overflow`, `css-display-none` on the hidden preview text.
 - `css-text-decoration-line` and `html-target`: React Email's `Link` and `Button` defaults. `text-decoration` is set as well, and a link that opens in the same tab is fine.
 - `css-border-radius`: square corners in Outlook for Windows.
-- `css-word-break` on the fallback URL, `css-white-space` on pills: text wraps differently, nothing is lost.
+- `css-word-break` on the fallback URL, `css-white-space` on pills and amounts: text wraps differently, nothing is lost.
+- `css-at-font-face` and `css-selector-universal` from React Email's `Font`: the web font is a bonus for clients that load it.
+- `css-outline` from React Email's `Img`, `css-rgba` inside shadows, `css-selector-descendant` in the dark mode styles, `css-text-align` and `html-align` on cells.
+
+After the first full review, rerun with `--quiet --ignore <the slugs you decided to keep>`, or put them in `email-lint.config.json`, so a new real error stands out instead of drowning in expected ones.
 
 Exit code 1 from the CLI means errors were found. Delete any output folder you created for linting.
 
@@ -93,7 +104,7 @@ Go through [references/checklist.md](references/checklist.md). Then report:
 5. Images: absolute `https` URLs, PNG or JPG, `width` and `height` attributes, `alt` text, `display:block`. The email must make sense with images blocked.
 6. Every font stack ends with a safe system font. Web fonts are a bonus for Apple Mail and some others.
 7. Every background image or gradient has a solid `background-color` before it.
-8. One primary action per email, as a button with a plain link under it that shows the full URL.
+8. One primary action per email. Emails where the button is the only way in (verify, reset, invite, magic link, payment link) also show the full URL as a plain link under it. Receipts, digests and notifications can skip it.
 9. No JavaScript, forms, video, `<svg>` or base64 images.
 10. Preview text, `lang` on `<html>`, a plain-text version and a footer that says why the email was sent.
 11. Keep the HTML under 102 KB. Gmail clips longer messages and hides the rest behind a link.

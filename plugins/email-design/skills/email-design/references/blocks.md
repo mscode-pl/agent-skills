@@ -62,6 +62,7 @@ The one primary action. Use the stack's button component (React Email `Button`, 
 - Padding and `bgcolor` on the cell keep the button sized and colored in Outlook for Windows, which ignores padding on `<a>`. Only the label is clickable. For a fully clickable button with rounded corners in Outlook, use VML (`v:roundrect`, generator at buttons.cm) or the stack's button component, which handles this.
 - Label is a verb and an object: "Verify email", "Pay invoice", "View order". Not "Click here".
 - A note under the button (13px, `{muted}`) carries the expiry or the condition: "The link expires in 60 minutes."
+- Business recipients often sit behind link scanners (Microsoft Defender Safe Links, Mimecast) that open every link before the person does. A single-use link (invite, magic link, email change) must land on a page that asks for a click to confirm, not use up the token on the first request. Tell the user if the backend does otherwise.
 
 ## Fallback link
 
@@ -138,7 +139,7 @@ A numbered list of what happens next. Number in a 22px cell, title in `{text}` 1
 
 ## Item (digest)
 
-A title as a link, a meta line, and an optional one-line summary, separated by 1px lines. End the list with a text link "See all".
+A title as a link, a meta line, and an optional one-line summary, separated by 1px lines. Show at most 10 items and end with one button to the full list. Build it from Facts-style rows: a cell per item with `border-top` as the divider.
 
 ## Footer
 
@@ -146,8 +147,10 @@ Below the content area, 12px `{muted}`:
 
 1. Brand name and a short descriptor.
 2. Links: website, help or panel, support email.
-3. Why the recipient gets this email: "You are receiving this email because you have an account at Brand."
+3. Why the recipient gets this email, true for this email: "You are receiving this email because you have an account at Brand." An invite goes to someone without an account: "Anna Nowak invited you to Studio Nowak on Brand. If you do not know Anna, ignore this email."
 4. For marketing email: an unsubscribe link and the sender's postal address. CAN-SPAM in the US requires both, and EU rules require consent before sending and an easy way to opt out.
+
+A recurring digest or newsletter the reader can opt out of is a subscription message: give it a link to turn it off. The postal address is required for commercial email (offers, promotions), not for account notifications.
 
 Gmail and Yahoo also require bulk senders to support one-click unsubscribe with the `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers. Headers are set where the email is sent (mailer or provider), not in the template, so tell the user if the project sends marketing email without them.
 

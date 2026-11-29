@@ -19,8 +19,8 @@ The preview server and `email export` scan subfolders too and skip only folders 
 ## A template
 
 ```tsx
-import { Layout } from "./components/Layout";
-import { Button, Fallback, Heading, Paragraph } from "./components/blocks";
+import { Layout } from "./_components/Layout";
+import { Button, Fallback, Paragraph, Title } from "./_components/blocks";
 
 export type VerifyEmailProps = { locale: "pl" | "en"; email: string; url: string };
 
@@ -45,7 +45,7 @@ export default function VerifyEmail(p: VerifyEmailProps) {
   const t = copy[p.locale];
   return (
     <Layout locale={p.locale} preview={t.preview(p.email)}>
-      <Heading>{t.heading}</Heading>
+      <Title>{t.heading}</Title>
       <Paragraph>...</Paragraph>
       <Button href={p.url}>{t.cta}</Button>
       <Fallback href={p.url} />
@@ -80,7 +80,12 @@ Two options. Pick what the project already does.
 
 ## Head extras
 
-Put the `viewport` and `format-detection` metas and the dark mode styles from [rendering.md](rendering.md) and [dark-mode.md](dark-mode.md) into `Head` in the Layout, once.
+Who writes which part of the head:
+
+- React Email's `Head` already writes the `Content-Type` meta and `x-apple-disable-message-reformatting`. Do not add them again.
+- The Layout adds `viewport`, `format-detection`, `color-scheme`, `<title>` and the dark mode styles from [rendering.md](rendering.md) and [dark-mode.md](dark-mode.md), once.
+- `renderEmail()` in `_components/render.ts` adds the VML namespaces and the Outlook DPI fix after rendering.
+- The MSO `font-family` rule is needed only when the stack starts with a web font, see [rendering.md](rendering.md).
 
 - `Preview` writes its text into a `<title>` by default. Pass `useTitleTag={false}` and put `<title>{subject}</title>` in `Head`, so the title is the subject.
 - JSX cannot output HTML comments, so MSO conditionals (the Outlook DPI fix) cannot be written in `Head`. Add them after rendering, as `_components/render.ts` in the starter does with a string replace on `</head>`.
@@ -89,10 +94,14 @@ Put the `viewport` and `format-detection` metas and the dark mode styles from [r
 ## Render, preview, lint
 
 ```bash
-npx email dev --dir emails                                # preview server
-npx email export --dir emails --outDir .email-lint-out --pretty   # static HTML for linting
+npx email dev --dir emails                                       # preview server
+npx tsx emails/_components/export.tsx emails .email-lint-out     # HTML and text, rendered with PreviewProps
 npx -y @mscode-pl/email-lint .email-lint-out --format json
 ```
+
+`email export` renders every template with no props, so templates that read a prop (`p.locale`) crash, and it skips `renderEmail()`, so the Outlook head markup is missing from what you lint. The starter's `_components/export.tsx` renders each template with its `PreviewProps` through `renderEmail()` instead. Without the starter, write the same small script.
+
+If pnpm reports ignored build scripts for `esbuild` (used by the preview server and `tsx`), approve it with `pnpm approve-builds`.
 
 In code:
 
@@ -103,4 +112,4 @@ const html = await render(<VerifyEmail {...props} />);
 const text = await render(<VerifyEmail {...props} />, { plainText: true });
 ```
 
-Send both `html` and `text`. Without `--pretty` the exported HTML is one line and every email-lint finding points at line 1. Delete `.email-lint-out` after the review.
+Send both `html` and `text`. Delete `.email-lint-out` after the review.

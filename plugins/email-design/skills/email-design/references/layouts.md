@@ -16,7 +16,9 @@ For a new design or a redesign, offer two or three frames, not all of them. Pick
 | Agency, consulting, personal brand, B2B with Outlook users | Letter, Card |
 | Brand with a strong color | Band, Card |
 
-Build each option with the project's tokens and the same sample email (the most important one, usually the order confirmation or the invite), so the user compares frames, not content. Show them as screenshots or preview links when you can render them. Otherwise show the wireframes below with one line each on the feel and the trade-off. Then build all templates in the chosen frame.
+Build each option with the project's tokens and the same sample email (the most important one, usually the order confirmation or the invite), so the user compares frames, not content. The starter's `Layout` takes a `frame` prop for exactly this.
+
+Show the options as screenshots when you can: a browser tool, or Playwright (`page.setContent(html)`, then `page.screenshot({ fullPage: true })` at 680px and 375px wide). Otherwise save each option as an HTML file, give the paths, and add the wireframes below with one line each on the feel and the trade-off. Then build all templates in the chosen frame.
 
 ## Frames
 
@@ -90,7 +92,9 @@ Feel: branded, retail. Needs a logo that works on the brand color. Keep the band
 | Status | Shipped, server ready, subscription expiring, service suspended | Eyebrow, Heading with status Pill, Paragraph, Facts, Button, optional Steps |
 | Message | New comment, ticket reply, mention | Eyebrow, Heading, Message (author, meta, quoted text), Button (reply), Paragraph (reply by email if supported) |
 | Steps | Onboarding, what happens next | Eyebrow, Heading, Paragraph, Steps, Button |
-| Digest | Weekly summary, list of updates | Eyebrow, Heading, Paragraph, repeated Item rows (title, meta, link), Button (see all) |
+| Digest | Weekly summary, list of updates | Eyebrow, Heading, Paragraph, optional stats in Facts, repeated Item rows (title, meta, link), Button (open the full list), link to turn the digest off |
 | Announcement | Product news, broadcast | Optional image, Heading, Paragraphs, Button, Paragraph |
 
 Every pattern ends with the frame's footer. Keep one primary button. A second action is a text link.
+
+A shop that sells to consumers in the EU usually has to confirm the order on a durable medium with the terms and the withdrawal information. If the Receipt email is that confirmation, ask who owns the legal text and include it below the main content or as an attached PDF. Do not write legal text yourself.

@@ -14,7 +14,13 @@ app/Mail/WelcomeEmail.php extends ReactMailable         picks both views from th
 
 Templates are rendered **once, at build time**, with placeholder props. Anything the template computes is computed at build time and frozen into the Blade view.
 
-The starter in [../assets/react-email/](../assets/react-email/) indexes its copy by `locale`. For this stack, change its templates to take translated strings as props, as described under Locales below. Its `_components/` folder works as is, since subfolders are shared code here too.
+The starter in [../assets/react-email/](../assets/react-email/) is built for a single product with a known locale. Adapt it for this stack:
+
+- **Copy**: its templates index copy by `locale`. Take translated strings as props instead, see Locales below.
+- **Brand**: `brand` in `theme.ts` is a constant. A multi-tenant app (every shop or workspace has its own name and logo) passes the brand as props (`'$$shop.name$$'`, `'$$shop.logo$$'`) and wraps the logo in `BladeIf`. The text mark takes the first letter of the name, which is a placeholder at build time: use the logo, or the name without the mark.
+- **Lists**: blocks that `.map()` over a list built inside the template (Facts rows) work. Lists that come from a prop (order lines) need `BladeForEach`, or a check that the build turned the `.map()` into `@foreach`.
+- **Head**: there is no hook after render, so `renderEmail()` does not run. Leave out the Outlook DPI fix (it only matters for scaled displays in Outlook for Windows), or render the whole `<head>` yourself with `dangerouslySetInnerHTML` and put the MSO block in that string.
+- `_components/` works as a shared folder here too: subfolders of `resources/react-email` are not templates.
 
 ## Variables
 

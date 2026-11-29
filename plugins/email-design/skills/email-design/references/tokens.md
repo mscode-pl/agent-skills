@@ -12,7 +12,7 @@ Emails need literal values: no CSS variables, no `rem`, no `oklch()`. Collect th
 | Existing email templates | What the emails already use. Keep it unless the user wants a redesign |
 | Logo files (`public/logo.png`, `logo.svg`) | A PNG at 2x the display size, hosted on an absolute `https` URL |
 
-Convert every color to hex. `oklch()`, `hsl()` with variables and `color-mix()` do not work in most clients.
+Convert every color to hex. `oklch()`, `hsl()` with variables and `color-mix()` do not work in most clients. For `oklch()` and `color-mix()` use a converter: `culori` in Node (`formatHex(parse("oklch(0.55 0.2 265)"))`) or the color picker in browser dev tools.
 
 ## The email token set
 
@@ -43,7 +43,7 @@ Check every text token on the background it sits on:
 - `muted` on `card` and on `page`: at least 4.5:1. Muted text is where most emails fail.
 - `onPrimary` on `primary`: at least 4.5:1. Brand colors such as light blue, yellow or green often need dark button text or a darker shade.
 
-Use any contrast checker. If a brand color fails, darken it for email use and say so in the report.
+Use any contrast checker. In a new design, if a brand color fails, darken it for email use and say so in the report. In an existing design, report the failure with the darker value that passes, and change it only after a yes.
 
 ## Fonts
 
@@ -55,7 +55,9 @@ Write each stack as: brand font, then platform fonts, then a generic family.
 
 Leave out `system-ui` and `ui-monospace`: several clients do not know them and email-lint reports them. `-apple-system` and `BlinkMacSystemFont` cover Apple devices.
 
-Gmail and Outlook do not load web fonts, so the email must look right in the fallback. Pick brand fonts that are close to the fallback in width. Outlook for Windows falls back to Times New Roman when the first font in the stack is missing, see [rendering.md](rendering.md).
+A web font for Polish, Czech or other Central European text needs the `latin-ext` subset, or letters such as ą, ę, ł fall back to another font inside a word. Google Fonts URLs per subset differ: use the `latin-ext` file, or a URL that includes both subsets.
+
+Gmail and Outlook do not load web fonts, so the email must look right in the fallback. Pick brand fonts that are close to the fallback in width. If the stack starts with a web font, Outlook for Windows needs the MSO font rule from [rendering.md](rendering.md), or it shows Times New Roman.
 
 ## Default theme
 

@@ -50,4 +50,8 @@ Add them only for clients that support them, as an enhancement:
 
 ## Dark brands
 
-A dark email (dark design in light mode) is valid, but Gmail and the Outlook apps can still lighten or invert it. Check that the button keeps contrast in both states, and keep a light variant ready. See [tokens.md](tokens.md).
+A dark email (dark design in light mode) is valid, but:
+
+- `<meta name="color-scheme" content="dark">` does not lock it. Only Apple Mail for macOS and Thunderbird read the meta, and the Gmail apps accept only `light only`.
+- The Gmail and Outlook apps can still recolor a dark email in dark mode, and some lighten dark backgrounds. Check that the button and the logo keep contrast in both states, with a test send to a phone in dark mode.
+- Keep a light variant ready. See [tokens.md](tokens.md).

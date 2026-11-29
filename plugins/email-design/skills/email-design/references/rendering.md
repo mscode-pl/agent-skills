@@ -21,8 +21,8 @@ The client facts below come from the caniemail.com data that email-lint ships. W
 ```
 
 - `PixelsPerInch` stops Outlook for Windows from scaling images and widths on high-DPI screens.
-- The MSO style forces a safe font in Outlook for Windows, which otherwise falls back to Times New Roman when the first font in the stack is a web font.
-- React Email, MJML and Maizzle write most of this for you. Check the output once, add what is missing in the layout.
+- The MSO style is needed only when the stack starts with a web font. Outlook for Windows ignores the stack for a font declared with `@font-face` (or loaded by React Email's `Font`) and falls back to Times New Roman. With a stack of installed fonts only, it uses the first one it has, and the MSO style can stay out.
+- React Email, MJML and Maizzle write part of this for you (React Email's `Head` already adds `x-apple-disable-message-reformatting`). Check the rendered output once and add only what is missing, see the stack file.
 
 ## Width and centering
 
@@ -66,6 +66,10 @@ The client facts below come from the caniemail.com data that email-lint ships. W
 - Every link has an absolute URL with `https`. Tracking parameters are fine, URL shorteners hurt deliverability.
 - Apple Mail turns dates, addresses and phone numbers into blue links. The `format-detection` meta helps. To restyle what it still links, use `a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }` in the `<style>` block.
 - Buttons: see [blocks.md](blocks.md).
+
+## Clients that matter in some markets
+
+email-lint's default clients cover the big international ones. For Polish recipients add `wp-pl` (WP Poczta) to `--clients`. Onet and Interia are not in the caniemail data, so only a test send checks them.
 
 ## Size
 
