@@ -1,0 +1,36 @@
+# email-design gallery
+
+Screenshots of the [React Email starter](../plugins/email-design/skills/email-design/assets/react-email) that ships with the email-design skill. Each template is rendered with its sample data and checked with email-lint in CI: no must-fix findings, under Gmail's 102 KB clipping limit.
+
+The sample brand is fictional. The skill builds your emails with your own colors, fonts and logo.
+
+## Frames
+
+The shell every email of a product shares. The skill offers two or three of these before it builds a new design.
+
+| Card | Letter | Band |
+| --- | --- | --- |
+| ![Card frame](frame-card.png) | ![Letter frame](frame-letter.png) | ![Band frame](frame-band.png) |
+
+## Templates
+
+| Pattern | Light | Dark (Apple Mail, Outlook apps) |
+| --- | --- | --- |
+| Action: confirm email | ![Confirm email](verify-email.png) | ![Confirm email, dark](verify-email.dark.png) |
+| Code: sign-in code | ![Sign-in code](sign-in-code.png) | ![Sign-in code, dark](sign-in-code.dark.png) |
+| Receipt: order placed | ![Order placed](order-placed.png) | ![Order placed, dark](order-placed.dark.png) |
+| Message: comment reply | ![Comment reply](comment-reply.png) | ![Comment reply, dark](comment-reply.dark.png) |
+| Steps: welcome | ![Welcome](welcome.png) | ![Welcome, dark](welcome.dark.png) |
+
+On a phone (375px):
+
+<img src="order-placed.mobile.png" alt="Order placed on a phone" width="300">
+
+## Regenerate
+
+```bash
+pnpm gallery        # render and lint every template
+pnpm screenshots    # also take the screenshots, needs: pnpm exec playwright install chromium
+```
+
+Screenshots come from Chromium, which renders like Apple Mail and most webmail. Outlook for Windows shows square corners and no dark mode.

@@ -11,7 +11,12 @@ Skills for Claude Code, Codex, Cursor and other agents that follow the [Agent Sk
 
 | Skill | What it does |
 | --- | --- |
-| [email-design](plugins/email-design) | Designs, builds and reworks HTML emails in React Email, laravel-react-email, MJML or plain HTML, then checks them with email-lint. |
+| [email-design](plugins/email-design) | Designs, builds and reworks HTML emails in React Email, laravel-react-email, MJML or plain HTML, then checks them with email-lint. Ships a React Email starter, see the [gallery](gallery). |
+
+<p>
+  <img src="gallery/order-placed.png" alt="Order confirmation built by the email-design starter" width="49%">
+  <img src="gallery/verify-email.dark.png" alt="Email confirmation in dark mode" width="49%">
+</p>
 
 ## Install
 
@@ -45,7 +50,7 @@ plugins/<plugin>/
   skills/<skill>/SKILL.md           the skill, with references/ and assets/ next to it
 ```
 
-`pnpm validate` checks every manifest and skill against the [Agent Skills specification](https://agentskills.io/specification) and the plugin marketplace rules. `pnpm test` runs the checks on fixtures.
+`pnpm validate` checks every manifest and skill against the [Agent Skills specification](https://agentskills.io/specification) and the plugin marketplace rules. `pnpm test` runs the checks on fixtures. `pnpm typecheck` and `pnpm gallery` type-check the starter templates, render them and fail on any must-fix email-lint finding.
 
 ## License
 
