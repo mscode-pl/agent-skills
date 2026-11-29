@@ -1,6 +1,6 @@
 {
   "name": "email-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design, build and rework HTML emails in React Email, laravel-react-email, MJML or plain HTML, then check them with email-lint.",
   "author": {
     "name": "MSCode",
