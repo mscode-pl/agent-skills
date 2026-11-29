@@ -12,6 +12,14 @@ The shell every email of a product shares. The skill offers two or three of thes
 | --- | --- | --- |
 | ![Card frame](frame-card.png) | ![Letter frame](frame-letter.png) | ![Band frame](frame-band.png) |
 
+## Styles
+
+Visual treatments on top of a frame, each shown on the same order confirmation. The source of each is a plain HTML file in [assets/styles](../plugins/email-design/skills/email-design/assets/styles), described in [references/styles.md](../plugins/email-design/skills/email-design/references/styles.md).
+
+| Ledger | Editorial | Color block | Outline |
+| --- | --- | --- | --- |
+| ![Ledger style](style-ledger.png) | ![Editorial style](style-editorial.png) | ![Color block style](style-color-block.png) | ![Outline style](style-outline.png) |
+
 ## Templates
 
 | Pattern | Light | Dark (Apple Mail, Outlook apps) |
