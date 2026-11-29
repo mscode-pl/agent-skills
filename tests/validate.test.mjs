@@ -54,6 +54,23 @@ describe("validateRepo", () => {
     assert.match(messages(repo({ plugin: { version: "1.0" } }))[0], /semver/);
   });
 
+  it("accepts a plugin from its own mscode-pl repo and rejects other github sources", () => {
+    repo();
+    const withRemote = (source) => {
+      write(".claude-plugin/marketplace.json", {
+        name: "demo-skills",
+        owner: { name: "Demo" },
+        plugins: [
+          { name: "demo", source: "./plugins/demo", description },
+          { name: "tool", source, description },
+        ],
+      });
+      return messages(root);
+    };
+    assert.deepEqual(withRemote({ source: "github", repo: "mscode-pl/tool" }), []);
+    assert.match(withRemote({ source: "github", repo: "someone/tool" })[0], /github source "mscode-pl\/tool"/);
+  });
+
   it("reports plugin folders missing from the marketplace", () => {
     repo();
     write("plugins/orphan/README.md", readme);

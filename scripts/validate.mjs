@@ -175,6 +175,14 @@ export function validateRepo(root) {
     }
     if (seen.has(entry.name)) problems.push({ file: marketplaceFile, message: `plugin "${entry.name}" is listed twice` });
     seen.add(entry.name);
+    if (typeof entry.source === "object" && entry.source !== null) {
+      // Skills that ship next to their tool stay in that repo; CI checks their manifest there.
+      if (entry.source.source !== "github" || entry.source.repo !== `mscode-pl/${entry.name}`) {
+        problems.push({ file: marketplaceFile, message: `plugin "${entry.name}" must use a github source "mscode-pl/${entry.name}"` });
+      }
+      if (!entry.description) problems.push({ file: marketplaceFile, message: `plugin "${entry.name}" needs a description` });
+      continue;
+    }
     if (entry.source !== `./plugins/${entry.name}`) {
       problems.push({ file: marketplaceFile, message: `plugin "${entry.name}" must use source "./plugins/${entry.name}"` });
       continue;

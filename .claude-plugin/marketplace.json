@@ -6,7 +6,7 @@
     "url": "https://mscode.pl"
   },
   "metadata": {
-    "description": "Agent skills by MSCode: HTML emails that survive Outlook and Gmail, and Polish copy that reads like it was written in Polish."
+    "description": "Agent skills by MSCode: HTML emails that survive Outlook and Gmail, product feeds that pass Google Merchant and Ceneo, and Polish copy that reads like it was written in Polish."
   },
   "plugins": [
     {
@@ -34,6 +34,40 @@
         "copywriting",
         "localization",
         "vocative"
+      ]
+    },
+    {
+      "name": "email-lint",
+      "source": {
+        "source": "github",
+        "repo": "mscode-pl/email-lint"
+      },
+      "description": "Review HTML email templates for Outlook, Gmail, Apple Mail and Yahoo support with email-lint and propose fixes in the source. Includes the email-lint MCP server.",
+      "category": "development",
+      "tags": [
+        "email",
+        "html-email",
+        "outlook",
+        "caniemail",
+        "lint",
+        "mcp"
+      ]
+    },
+    {
+      "name": "feed-lint",
+      "source": {
+        "source": "github",
+        "repo": "mscode-pl/feed-lint"
+      },
+      "description": "Check Google Merchant and Ceneo product feeds with feed-lint and fix the export code that generates them. Includes the feed-lint MCP server.",
+      "category": "development",
+      "tags": [
+        "product-feed",
+        "google-merchant",
+        "ceneo",
+        "gtin",
+        "lint",
+        "mcp"
       ]
     }
   ]
