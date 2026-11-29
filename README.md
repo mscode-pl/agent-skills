@@ -1,0 +1,65 @@
+# MSCode agent skills
+
+<p>
+  <a href="https://github.com/mscode-pl/agent-skills/actions/workflows/ci.yml"><img src="https://badges.mscode.pl/github/actions/mscode-pl/agent-skills/ci.yml?branch=master&label=checks" alt="Checks"></a>
+  <a href="LICENSE"><img src="https://badges.mscode.pl/badge/license/MIT/blue" alt="MIT license"></a>
+</p>
+
+Skills for Claude Code, Codex, Cursor and other agents that follow the [Agent Skills](https://agentskills.io) format. Each skill is a folder of instructions and references the agent loads only when a task needs it.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [email-design](plugins/email-design) | Designs, builds and reworks HTML emails in React Email, laravel-react-email, MJML or plain HTML, then checks them with email-lint. |
+
+## Install
+
+With the [skills CLI](https://github.com/vercel-labs/skills), for any supported agent:
+
+```bash
+npx skills add mscode-pl/agent-skills --skill email-design
+```
+
+As Claude Code plugins, one per skill:
+
+```
+/plugin marketplace add mscode-pl/agent-skills
+/plugin install email-design@mscode-skills
+```
+
+## Skills in other MSCode repos
+
+These ship next to the tool they drive:
+
+- [email-lint](https://github.com/mscode-pl/email-lint): reviews email templates for client support and proposes fixes. `npx skills add mscode-pl/email-lint`
+- [feed-lint](https://github.com/mscode-pl/feed-lint): checks Google Merchant and Ceneo product feeds and fixes the export code. `npx skills add mscode-pl/feed-lint`
+
+## Layout
+
+```
+.claude-plugin/marketplace.json     the mscode-skills marketplace
+plugins/<plugin>/
+  .claude-plugin/plugin.json
+  README.md
+  skills/<skill>/SKILL.md           the skill, with references/ and assets/ next to it
+```
+
+`pnpm validate` checks every manifest and skill against the [Agent Skills specification](https://agentskills.io/specification) and the plugin marketplace rules. `pnpm test` runs the checks on fixtures.
+
+## License
+
+[MIT](LICENSE)
+
+<p align="center">
+  <a href="https://mscode.pl">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/mscode-logo-white.svg">
+      <img src=".github/mscode-logo-black.svg" alt="MSCode" height="28">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  Built and maintained by <a href="https://mscode.pl">MSCode</a>, a Polish software house that makes websites and web and mobile apps.
+</p>
