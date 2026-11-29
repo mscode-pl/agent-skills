@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mscode-skills",
+  "owner": {
+    "name": "MSCode",
+    "url": "https://mscode.pl"
+  },
+  "metadata": {
+    "description": "Agent skills by MSCode: HTML emails that survive Outlook and Gmail, and more."
+  },
+  "plugins": [
+    {
+      "name": "email-design",
+      "source": "./plugins/email-design",
+      "description": "Design, build and rework HTML emails in React Email, laravel-react-email, MJML or plain HTML, then check them with email-lint.",
+      "category": "development",
+      "tags": ["email", "html-email", "react-email", "mjml", "outlook", "email-lint"]
+    }
+  ]
+}

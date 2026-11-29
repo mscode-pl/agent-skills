@@ -1,0 +1,13 @@
+{
+  "name": "email-design",
+  "version": "0.1.0",
+  "description": "Design, build and rework HTML emails in React Email, laravel-react-email, MJML or plain HTML, then check them with email-lint.",
+  "author": {
+    "name": "MSCode",
+    "url": "https://mscode.pl"
+  },
+  "homepage": "https://github.com/mscode-pl/agent-skills/tree/master/plugins/email-design",
+  "repository": "https://github.com/mscode-pl/agent-skills",
+  "license": "MIT",
+  "keywords": ["email", "html-email", "react-email", "mjml", "outlook", "email-lint"]
+}
