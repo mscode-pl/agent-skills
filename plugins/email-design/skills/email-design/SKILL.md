@@ -6,4 +6,91 @@ license: MIT
 
 # email-design
 
-Draft. The full workflow lands in the next release.
+An email has to work in clients that render HTML like it is 2007 (Outlook for Windows uses the Word engine) and in clients that rewrite or drop your CSS (Gmail). Good email design is a small set of patterns that survive both, applied with the project's own brand. Your job is to pick the right stack, design with those patterns, and prove the result with email-lint before you hand it over.
+
+## Workflow
+
+Work through these steps in order. Skip a step only when the answer is already known.
+
+### 1. Understand the request
+
+Find out, from the request or by asking:
+
+- **What**: one email, a set (auth, billing, notifications), or a redesign of all existing emails.
+- **Audience**: business users open mail in Outlook for Windows far more often than consumers do. This decides how strict to be.
+- **Languages**: one locale or several. Several means the copy lives in a per-locale object, not in the markup.
+- **Sender**: the product or company name, the logo, the support address, and why the recipient gets the email (for the footer).
+
+### 2. Inspect the project
+
+- Detect the email stack and judge it with [references/stacks.md](references/stacks.md).
+- Read two or three existing templates, if there are any. Note the shared layout, the variables each template gets, and how the email is sent (Laravel Mailable, Resend, Nodemailer, SES).
+- Collect the brand tokens (colors, fonts, logo, radius) with [references/tokens.md](references/tokens.md).
+
+### 3. Decide the stack
+
+- **Stack is fine**: keep it and follow its reference file.
+- **No stack yet**: propose one from [references/stacks.md](references/stacks.md) in two or three sentences, with the reason, and wait for a yes.
+- **Stack is weak** (HTML built from strings, a web CSS framework inside emails, styles that are never inlined): tell the user what breaks today, what the migration costs, and offer it. Never migrate without a yes. To migrate, follow [references/migration.md](references/migration.md).
+
+### 4. Design
+
+Read [references/layouts.md](references/layouts.md).
+
+- Choose a **frame** (the shell every email shares) and a **pattern** per email (what this one email is about).
+- For a new design or a redesign, offer two or three frame options before you build. Render each with the project's tokens and show them (a screenshot or a preview link if you can, otherwise the ASCII wireframes from layouts.md). Let the user pick.
+- For one more email in an existing design, keep the existing frame and only choose the pattern.
+
+Existing emails in the project, or examples the user shows you, are inspiration. Take their tokens and good ideas. Do not copy another brand's emails 1:1.
+
+### 5. Build
+
+- One shared layout component (frame, header, footer) and small blocks, then thin templates that only arrange blocks. Specs for every block are in [references/blocks.md](references/blocks.md).
+- Follow the reference file for the stack: [React Email](references/react-email.md), [laravel-react-email](references/laravel-react-email.md), [MJML](references/mjml.md), [Maizzle](references/maizzle.md) or [plain HTML](references/html.md).
+- Write the copy with [references/copy.md](references/copy.md): subject, preview text, one primary action, fallback link, footer reason.
+- Apply the rendering rules in [references/rendering.md](references/rendering.md) and the dark mode rules in [references/dark-mode.md](references/dark-mode.md).
+- Give every template sample data (React Email `PreviewProps`, MJML sample values) so it can be previewed without a backend.
+
+### 6. Verify with email-lint
+
+Render the HTML (each stack file says how), then lint it:
+
+- If the email-lint MCP server is connected, call `lint_email` with `path` or `html`, and `explain_feature` for any slug you do not know.
+- Otherwise run `npx -y @mscode-pl/email-lint <files or folder> --format json`. Pass `--clients` when the audience is known, for example `--clients outlook,gmail,apple-mail`.
+
+Sort the findings like the email-lint skill does:
+
+- **Must fix**: layout collapses, content disappears or becomes unreadable in a client the audience uses. Fix it in the source template, rebuild and lint again until none are left.
+- **Acceptable degradation**: rounded corners, shadows, gradients over a solid fallback, custom dark mode. Keep them only when the email still reads well without them.
+
+The patterns in this skill cause some findings on purpose. They are acceptable degradation, do not remove them:
+
+- `html-meta-color-scheme`, `css-at-media-prefers-color-scheme`, `css-selector-attribute`: the dark mode enhancement from [references/dark-mode.md](references/dark-mode.md).
+- `css-max-height`, `css-overflow`, `css-display-none` on the hidden preview text: Outlook hides it with `mso-hide:all`.
+- `css-border-radius`: square corners in Outlook for Windows.
+- `css-word-break` on the fallback URL, `css-white-space` on pills: text wraps differently, nothing is lost.
+
+Exit code 1 from the CLI means errors were found. Delete any output folder you created for linting.
+
+### 7. Check and report
+
+Go through [references/checklist.md](references/checklist.md). Then report:
+
+- the templates created or changed, with paths
+- the chosen frame and why, in one line
+- what email-lint found and how each finding was fixed or why it was kept
+- what only a real client can confirm (VML in Outlook for Windows, dark mode inversion in Gmail apps), with a suggestion to send a test or use Litmus or Email on Acid
+
+## Rules that apply to every stack
+
+1. Layout is built from tables (`role="presentation"`), or from a framework that outputs them. No flexbox, grid, floats or positioning.
+2. Content is at most 600px wide and centered. The default for new designs is 560px to 600px.
+3. Styles are inline. A `<style>` block is only for media queries and dark mode, and the email must work without it.
+4. Sizes are in `px`. No `rem`, `em`, `vh`, `calc()` or CSS variables in the output.
+5. Images: absolute `https` URLs, PNG or JPG, `width` and `height` attributes, `alt` text, `display:block`. The email must make sense with images blocked.
+6. Every font stack ends with a safe system font. Web fonts are a bonus for Apple Mail and some others.
+7. Every background image or gradient has a solid `background-color` before it.
+8. One primary action per email, as a button with a plain link under it that shows the full URL.
+9. No JavaScript, forms, video, `<svg>` or base64 images.
+10. Preview text, `lang` on `<html>`, a plain-text version and a footer that says why the email was sent.
+11. Keep the HTML under 102 KB. Gmail clips longer messages and hides the rest behind a link.
