@@ -12,6 +12,7 @@ Skills for Claude Code, Codex, Cursor and other agents that follow the [Agent Sk
 | Skill | What it does |
 | --- | --- |
 | [email-design](plugins/email-design) | Designs, builds and reworks HTML emails in React Email, laravel-react-email, MJML or plain HTML, then checks them with email-lint. Ships a React Email starter, see the [gallery](gallery). |
+| [polish-copy](plugins/polish-copy) | Writes and reviews Polish UI, email and i18n copy: vocative greetings, gender-neutral wording, plurals, typography, formats and the 2026 spelling rules. |
 
 <p>
   <img src="gallery/order-placed.png" alt="Order confirmation built by the email-design starter" width="49%">
@@ -24,6 +25,7 @@ With the [skills CLI](https://github.com/vercel-labs/skills), for any supported 
 
 ```bash
 npx skills add mscode-pl/agent-skills --skill email-design
+npx skills add mscode-pl/agent-skills --skill polish-copy
 ```
 
 As Claude Code plugins, one per skill:
@@ -31,6 +33,7 @@ As Claude Code plugins, one per skill:
 ```
 /plugin marketplace add mscode-pl/agent-skills
 /plugin install email-design@mscode-skills
+/plugin install polish-copy@mscode-skills
 ```
 
 ## Skills in other MSCode repos

@@ -1,0 +1,20 @@
+{
+  "name": "polish-copy",
+  "version": "0.1.0",
+  "description": "Write and review Polish UI, email and i18n copy: vocative greetings, gender-neutral wording, plurals, typography, number and date formats, the 2026 spelling rules.",
+  "author": {
+    "name": "MSCode",
+    "url": "https://mscode.pl"
+  },
+  "homepage": "https://github.com/mscode-pl/agent-skills/tree/master/plugins/polish-copy",
+  "repository": "https://github.com/mscode-pl/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "polish",
+    "i18n",
+    "copywriting",
+    "localization",
+    "vocative",
+    "typography"
+  ]
+}

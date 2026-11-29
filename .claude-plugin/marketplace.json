@@ -6,7 +6,7 @@
     "url": "https://mscode.pl"
   },
   "metadata": {
-    "description": "Agent skills by MSCode: HTML emails that survive Outlook and Gmail, and more."
+    "description": "Agent skills by MSCode: HTML emails that survive Outlook and Gmail, and Polish copy that reads like it was written in Polish."
   },
   "plugins": [
     {
@@ -14,7 +14,27 @@
       "source": "./plugins/email-design",
       "description": "Design, build and rework HTML emails in React Email, laravel-react-email, MJML or plain HTML, then check them with email-lint.",
       "category": "development",
-      "tags": ["email", "html-email", "react-email", "mjml", "outlook", "email-lint"]
+      "tags": [
+        "email",
+        "html-email",
+        "react-email",
+        "mjml",
+        "outlook",
+        "email-lint"
+      ]
+    },
+    {
+      "name": "polish-copy",
+      "source": "./plugins/polish-copy",
+      "description": "Write and review Polish UI, email and i18n copy: vocative greetings, gender-neutral wording, plurals, typography, number and date formats, the 2026 spelling rules.",
+      "category": "productivity",
+      "tags": [
+        "polish",
+        "i18n",
+        "copywriting",
+        "localization",
+        "vocative"
+      ]
     }
   ]
 }
