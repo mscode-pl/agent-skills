@@ -10,6 +10,7 @@ import CommentReply from "../plugins/email-design/skills/email-design/assets/rea
 import OrderPlaced from "../plugins/email-design/skills/email-design/assets/react-email/order-placed";
 import SignInCode from "../plugins/email-design/skills/email-design/assets/react-email/sign-in-code";
 import VerifyEmail from "../plugins/email-design/skills/email-design/assets/react-email/verify-email";
+import WeeklyDigest from "../plugins/email-design/skills/email-design/assets/react-email/weekly-digest";
 import Welcome from "../plugins/email-design/skills/email-design/assets/react-email/welcome";
 import type { Frame } from "../plugins/email-design/skills/email-design/assets/react-email/_components/theme";
 
@@ -27,6 +28,7 @@ const ACCEPTED = new Set([
   "css-opacity",
   "css-text-decoration-line",
   "html-target",
+  "css-outline",
 ]);
 
 const GMAIL_CLIP_BYTES = 102 * 1024;
@@ -39,6 +41,7 @@ const templates: Template[] = [
   { name: "order-placed", component: OrderPlaced },
   { name: "comment-reply", component: CommentReply },
   { name: "welcome", component: Welcome },
+  { name: "weekly-digest", component: WeeklyDigest },
 ];
 
 const frames: Frame[] = ["card", "letter", "band"];
@@ -124,6 +127,7 @@ if (process.argv.includes("--screenshots")) {
     "order-placed": "pl",
     "comment-reply": "en",
     welcome: "pl",
+    "weekly-digest": "pl",
   };
   for (const [name, locale] of Object.entries(locales)) {
     const html = byName.get(`${name}.${locale}`)!;

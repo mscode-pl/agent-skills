@@ -21,6 +21,7 @@ The shell every email of a product shares. The skill offers two or three of thes
 | Receipt: order placed | ![Order placed](order-placed.png) | ![Order placed, dark](order-placed.dark.png) |
 | Message: comment reply | ![Comment reply](comment-reply.png) | ![Comment reply, dark](comment-reply.dark.png) |
 | Steps: welcome | ![Welcome](welcome.png) | ![Welcome, dark](welcome.dark.png) |
+| Digest: weekly summary | ![Weekly summary](weekly-digest.png) | ![Weekly summary, dark](weekly-digest.dark.png) |
 
 On a phone (375px):
 
