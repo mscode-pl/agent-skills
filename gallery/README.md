@@ -35,6 +35,14 @@ On a phone (375px):
 
 <img src="order-placed.mobile.png" alt="Order placed on a phone" width="300">
 
+## README banners
+
+The eight card types of the readme-design banner generator, rendered from the specs in [assets/banner/examples](../plugins/readme-design/skills/readme-design/assets/banner/examples): terminal, code, transform, before and after, collection, flow, app and preview.
+
+| Light | Dark |
+| --- | --- |
+| ![Banner card types, light](banners-light.png) | ![Banner card types, dark](banners-dark.png) |
+
 ## Regenerate
 
 ```bash
