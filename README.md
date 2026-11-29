@@ -1,11 +1,19 @@
-# MSCode agent skills
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.svg">
+    <img src=".github/banner-light.svg" alt="Agent Skills by MSCode: emails that render everywhere, copy that reads right" width="100%">
+  </picture>
+</p>
 
-<p>
+<p align="center">
   <a href="https://github.com/mscode-pl/agent-skills/actions/workflows/ci.yml"><img src="https://badges.mscode.pl/github/actions/mscode-pl/agent-skills/ci.yml?branch=master&label=checks" alt="Checks"></a>
+  <a href="https://github.com/mscode-pl/agent-skills"><img src="https://badges.mscode.pl/github/stars/mscode-pl/agent-skills" alt="Stars"></a>
   <a href="LICENSE"><img src="https://badges.mscode.pl/badge/license/MIT/blue" alt="MIT license"></a>
 </p>
 
-Skills for Claude Code, Codex, Cursor and other agents that follow the [Agent Skills](https://agentskills.io) format. Each skill is a folder of instructions and references the agent loads only when a task needs it.
+<p align="center">
+  Skills for Claude Code, Codex, Cursor and other agents that follow the <a href="https://agentskills.io">Agent Skills</a> format. Each skill is a folder of instructions and references the agent loads only when a task needs it.
+</p>
 
 ## Skills
 
